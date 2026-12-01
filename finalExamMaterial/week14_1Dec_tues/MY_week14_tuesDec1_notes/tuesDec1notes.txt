@@ -98,7 +98,7 @@ Suppose "seq" is our sequence
 ∀ (0 until seq.size)(k => seq(k) == 0 )
     
     --> what does this say?
-
+        all positions values are 0
 
 
 
@@ -106,23 +106,29 @@ Similarly, can use ∃
 
 ∃ (0 until seq.size)(k => seq(k) == 0 )
 
-    --> what does this say?
+    --> what does this say? at least one of the values in the seq 0
 
 ///////////////////////////
 
 Writing function contract for function with a sequence:
 
-- Requires?
-- Modifies?
-- Ensures?
+- Requires? need to require whatever is needed to make sure we don't go out of bounds
+- Modifies? say if the sequence parameter is changed
+- Ensures? describe how sequence has changed at end of function 
+    describe what the funcgtion is returning
+
+Contract(
+    Requires(...), 
+    Modifies(seq),
+    Ensures(...)
+)
 
 
 
+--> In(seq) the value of the sequence at the beginning or the function call
+        if seq is the name of the parameter
 
-
---> In(seq)
-
-
+    seq is the value at the end of the function call 
 
 ///////////////////////////
 
@@ -138,6 +144,7 @@ in-class quiz
 
 Example: function that sets some position in a sequence to 0
 (seqZeroPos.sc)
+----> practice on your own
 
 ///////////////////////////
 
@@ -149,6 +156,10 @@ Example: swap function
 Functions with sequences and loops.
 --> same idea, but loop invariant block needs to:
 
+"bound the loop counter" - describe its lower bound and upper bound
+say that the size doesn't change 
+describe what part of sequence has changed 
+describe what parts of sequence are unchanged 
 
 
 //////////////////////////
