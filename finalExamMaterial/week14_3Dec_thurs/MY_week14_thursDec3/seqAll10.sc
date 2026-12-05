@@ -5,10 +5,31 @@ import org.sireum._
 //set all elements to 10
 def all10(nums: ZS): Unit = {
   //function contract?
+  Contract(
+    //requires not needed
+    //only need modifies if there are changes 
+    Modifies(nums),
+    //returns nothing because of unit return type
+    Ensures(
+      //need to describe all values in nums at end of func
+      All(0 until nums.size) (k => nums(k) == 10)
+    )
+  )
 
   var i: Z = 0
   while (i < nums.size) {
     //loop invariant block?
+    Invariant(
+      Modifies(i, nums), 
+      //bound the loop counter 
+      i >= 0, 
+      i <= nums.size,
+      //say the size of the sequence doesn't change 
+      nums.size == In(nums).size,
+      //say what has changed in the sequence 
+      All(0 until i) (k => (nums(k) == 10))
+      //usually say unchanged but since all changed there is no need
+    )
 
     nums(i) = 10
     i = i + 1
@@ -22,3 +43,4 @@ var test: ZS = ZS(4,1,3,8,10,2)
 all10(test)
 
 //what do we want to assert?
+assert(test == ZS(10, 10, 10, 10, 10, 10))

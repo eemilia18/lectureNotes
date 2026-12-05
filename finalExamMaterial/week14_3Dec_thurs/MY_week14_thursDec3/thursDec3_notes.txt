@@ -42,6 +42,8 @@ Example: containsElem.sc
 
 (in-class quiz)
 
+FINAL EXAM QUESTION LIKE QUESTION 1 IN QUIZ!!!
+
 /////////////////////////////
 
 Global variables and global invariants.
