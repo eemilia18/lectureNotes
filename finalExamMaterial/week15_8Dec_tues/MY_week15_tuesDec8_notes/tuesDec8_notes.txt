@@ -3,6 +3,7 @@ HW 11 due tonight
 Final exam: Wednesday, December 16 2:00-3:50 pm here (DUE 1109)
     cumulative
     a bit more emphasis on programming logic, content since exam 3
+        (sequences, global invariants) will be two of the open ended questions 
     midterm equivalent in Canvas
 
 --> I'll post review material soon
@@ -57,22 +58,29 @@ public class Person {
 }
 
 --> good global invariant? (would it be true initially?)
+    age >= 0 
 
 --> setAge precondition?
+    a >= 0 
 
 --> setAge postcondition?
+    age == a 
 
 
 /////////////////////////////////////
 
 Function contracts when considering global variables/invariants:
     - Requires: what kind of parameters should we not allow?
+        parameters: make sure to only allow parameters that won't 
+            violate the invariants 
 
     - Modifies: list any global variables that are changed
+            say that a global variable has changed 
 
     - Ensures: describe impact of function on global variables
         Use In(globalVariable) to reference global variable
         value at beginning of function
+            descibe how each global variable changes by the end of the function 
 
 
 
@@ -156,20 +164,28 @@ Functions:
 
 
     Fan on, speed 3, rotate on. Can we call setSpeed(2)?
+        NO
 
     Fan off, speed 0, rotate off. Can we call setSpeed(1)?
+        YES (and on should be set to true)
 
     Fan on, speed 2, rotate off. Can we call setSpeed(0)?
+        NO (you have to go through one can only change one at a time)
 
     Fan on, speed 3, rotate on. Can we call setSpeed(4)?
+        Yes
 
     Fan on, speed 3, rotate on. Can we call makeRotate()?
+        no (because its already rotating you cant make it rotate)
 
     Fan on, speed 5, rotate off. Can we call setSpeed(5)?
+        no (same as above doesn't change anything)
 
     Fan on, speed 5, rotate off. Can we call setSpeed(6)?
+        no (doesn't go that high )
 
     Fan on, speed 1, rotate off. Can we call setSpeed(0)?
+        yes (fan is marked as off)
 
 
 
